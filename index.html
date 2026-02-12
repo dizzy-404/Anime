@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Universe | Living Cyberpunk World</title>
+    <meta name="description" content="Step into a living anime universe with dynamic characters, interactive elements, and cinematic cyberpunk atmosphere">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8b5cf6",
+                        secondary: "#3b82f6",
+                        accent: "#ec4899",
+                        dark: "#0f0f23",
+                        "neon-blue": "#00f3ff",
+                        "neon-pink": "#ff00ff",
+                        "cyber-purple": "#6d28d9"
+                    },
+                    animation: {
+                        "float": "float 6s ease-in-out infinite",
+                        "glow": "glow 2s ease-in-out infinite alternate",
+                        "pulse-glow": "pulse-glow 3s ease-in-out infinite",
+                        "shake": "shake 0.5s ease-in-out",
+                        "portal": "portal 2s ease-out forwards",
+                        "speed-line": "speed-line 1s linear infinite",
+                        "breathing": "breathing 4s ease-in-out infinite",
+                        "particle-float": "particle-float 20s linear infinite"
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0px)" },
+                            "50%": { transform: "translateY(-20px)" }
+                        },
+                        glow: {
+                            "0%": { opacity: "0.6", filter: "blur(8px)" },
+                            "100%": { opacity: "1", filter: "blur(4px)" }
+                        },
+                        "pulse-glow": {
+                            "0%, 100%": { opacity: "0.7", transform: "scale(1)" },
+                            "50%": { opacity: "1", transform: "scale(1.05)" }
+                        },
+                        shake: {
+                            "0%, 100%": { transform: "translateX(0)" },
+                            "10%, 30%, 50%, 70%, 90%": { transform: "translateX(-5px)" },
+                            "20%, 40%, 60%, 80%": { transform: "translateX(5px)" }
+                        },
+                        portal: {
+                            "0%": { transform: "scale(0) rotate(0deg)", opacity: "0" },
+                            "100%": { transform: "scale(1) rotate(360deg)", opacity: "1" }
+                        },
+                        "speed-line": {
+                            "0%": { transform: "translateX(-100%)" },
+                            "100%": { transform: "translateX(100%)" }
+                        },
+                        breathing: {
+                            "0%, 100%": { transform: "scale(1)" },
+                            "50%": { transform: "scale(1.02)" }
+                        },
+                        "particle-float": {
+                            "0%": { transform: "translateY(100vh) rotate(0deg)" },
+                            "100%": { transform: "translateY(-100vh) rotate(360deg)" }
+                        }
+                    },
+                    backgroundImage: {
+                        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+                        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))"
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0f0f23;
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00f3ff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(45deg, #ff00ff, #00f3ff);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+        }
+        
+        .anime-world {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .sakura-petal {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0.7;
+            filter: blur(1px);
+        }
+        
+        .glow-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,255,0.8) 0%, rgba(0,243,255,0) 70%);
+            filter: blur(5px);
+        }
+        
+        .speed-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0,243,255,0.8), transparent);
+            transform-origin: left;
+        }
+        
+        .neon-sign {
+            position: absolute;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            text-shadow: 0 0 10px currentColor;
+            animation: flicker 3s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.3;
+            }
+        }
+        
+        .magnetic-button {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .magnetic-button:hover {
+            transform: translate(var(--tx, 0), var(--ty, 0)) scale(1.1);
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .visualizer-bar {
+            width: 4px;
+            background: linear-gradient(to top, #00f3ff, #ff00ff);
+            border-radius: 2px;
+            transition: height 0.1s ease-out;
+        }
+        
+        .character-hover-glow {
+            transition: all 0.3s ease;
+        }
+        
+        .character-hover-glow:hover {
+            filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.7));
+            transform: scale(1.05);
+        }
+        
+        .overdrive-active {
+            animation: shake 0.5s ease-in-out, pulse-glow 1s infinite;
+        }
+        
+        .gyro-parallax {
+            transition: transform 0.1s ease-out;
+        }
+        
+        .portal-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #8b5cf6 0%, #0f0f23 70%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: portal 2s ease-out forwards;
+        }
+        
+        .energy-trail {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,0,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            filter: blur(20px);
+            opacity: 0;
+        }
+        
+        .battle-silhouette {
+            position: absolute;
+            background: linear-gradient(45deg, #000, #333);
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-dark overflow-hidden">
+    <!-- Loading Portal Intro -->
+    <div id="portalIntro" class="portal-intro">
+        <div class="text-center">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 font-['Orbitron'] animate-pulse-glow" style="background: linear-gradient(45deg, #ff00ff, #00f3ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                ANIME UNIVERSE
+            </h1>
+            <p class="text-xl md:text-2xl text-neon-blue animate-pulse">Entering the Cyberpunk Dimension...</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="customCursor" class="custom-cursor"></div>
+    
+    <!-- Energy Trail -->
+    <div id="energyTrail" class="energy-trail"></div>
+
+    <!-- Anime World Background -->
+    <div class="anime-world" id="animeWorld">
+        <!-- Dynamic elements will be generated here -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-10 min-h-screen">
+        <!-- Header -->
+        <header class="fixed top-0 left-0 right-0 z-50 p-6">
+            <div class="container mx-auto">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-pink to-neon-blue animate-spin-slow"></div>
+                        <h1 class="text-2xl font-bold font-['Orbitron'] bg-gradient-to-r from-neon-pink to-neon-blue bg-clip-text text-transparent">
+                            ANIME<span class="text-white">VERSE</span>
+                        </h1>
+                    </div>
+                    
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#" class="magnetic-button text-white hover:text-neon-blue transition-colors duration-300 relative group">
+                            <span class="relative z-10">Home</span>
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-blue group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                        <a href="#" class="magnetic-button text-white hover:text-neon-pink transition-colors duration-300 relative group">
+                            <span class="relative z-10">Characters</span>
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-pink group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                        <a href="#" class="magnetic-button text-white hover:text-neon-blue transition-colors duration-300 relative group">
+                            <span class="relative z-10">World</span>
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-blue group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                        <a href="#" class="magnetic-button text-white hover:text-neon-pink transition-colors duration-300 relative group">
+                            <span class="relative z-10">Story</span>
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-pink group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                    </nav>
+                    
+                    <button id="powerModeToggle" class="magnetic-button px-6 py-2 rounded-full bg-gradient-to-r from-cyber-purple to-neon-pink text-white font-bold font-['Orbitron'] transition-all duration-300 hover:shadow-lg hover:shadow-neon-pink/50 relative overflow-hidden group">
+                        <span class="relative z-10">NORMAL MODE</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-neon-blue to-neon-pink opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Characters Section -->
+        <main class="pt-32 pb-20 px-4 md:px-8">
+            <div class="container mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl md:text-7xl font-bold font-['Orbitron'] mb-6">
+                        <span class="bg-gradient-to-r from-neon-pink via-neon-blue to-neon-pink bg-clip-text text-transparent animate-glow">
+                            LIVING CHARACTERS
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Interact with characters from the cyberpunk anime universe. Hover for eye glow, click for power burst.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                    <!-- Character 1 -->
+                    <div class="character-card group relative">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900 to-black p-1">
+                            <div class="relative bg-dark rounded-2xl p-6">
+                                <div class="w-40 h-40 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 animate-breathing character-hover-glow relative">
+                                    <div class="absolute inset-4 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 animate-float"></div>
+                                    <div class="absolute inset-8 rounded-full bg-dark flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-white animate-pulse"></div>
+                                    </div>
+                                    <!-- Hair animation -->
+                                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-24 h-8 bg-gradient-to-r from-purple-700 to-pink-700 rounded-full animate-float" style="animation-delay: 0.5s;"></div>
+                                </div>
+                                <h3 class="text-2xl font-bold font-['Orbitron'] text-center mb-2">CYBER NINJA</h3>
+                                <p class="text-gray-400 text-center mb-4">Silent but deadly. Master of stealth technology.</p>
+                                <div class="flex justify-center space-x-2 mb-4">
+                                    <span class="px-3 py-1 bg-cyber-purple/30 rounded-full text-sm">Energy: 95%</span>
+                                    <span class="px-3 py-1 bg-neon-blue/30 rounded-full text-sm">Speed: 120%</span>
+                                </div>
+                                <button class="character-power-btn w-full py-3 rounded-lg bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold transition-all duration-300 hover:from-cyber-purple hover:to-neon-blue group">
+                                    <span class="flex items-center justify-center">
+                                        <i class="fas fa-bolt mr-2"></i>
+                                        ACTIVATE POWER
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-neon-pink to-neon-blue rounded-2xl opacity-0 group-hover:opacity-30 blur transition-opacity duration-500"></div>
+                    </div>
+
+                    <!-- Character 2 -->
+                    <div class="character-card group relative">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900 to-black p-1">
+                            <div class="relative bg-dark rounded-2xl p-6">
+                                <div class="w-40 h-40 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-600 to-red-600 animate-breathing character-hover-glow relative" style="animation-delay: 1s;">
+                                    <div class="absolute inset-4 rounded-full bg-gradient-to-br from-pink-400 to-red-500 animate-float" style="animation-delay: 1.5s;"></div>
+                                    <div class="absolute inset-8 rounded-full bg-dark flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-pink to-white animate-pulse" style="animation-delay: 0.5s;"></div>
+                                    </div>
+                                    <!-- Hair animation -->
+                                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-28 h-10 bg-gradient-to-r from-pink-700 to-red-700 rounded-full animate-float" style="animation-delay: 2s;"></div>
+                                </div>
+                                <h3 class="text-2xl font-bold font-['Orbitron'] text-center mb-2">NEON SORCERESS</h3>
+                                <p class="text-gray-400 text-center mb-4">Controls digital magic and energy flows.</p>
+                                <div class="flex justify-center space-x-2 mb-4">
+                                    <span class="px-3 py-1 bg-neon-pink/30 rounded-full text-sm">Magic: 110%</span>
+                                    <span class="px-3 py-1 bg-red-500/30 rounded-full text-sm">Power: 85%</span>
+                                </div>
+                                <button class="character-power-btn w-full py-3 rounded-lg bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold transition-all duration-300 hover:from-pink-700 hover:to-red-600 group">
+                                    <span class="flex items-center justify-center">
+                                        <i class="fas fa-magic mr-2"></i>
+                                        CAST SPELL
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-neon-pink to-red-500 rounded-2xl opacity-0 group-hover:opacity-30 blur transition-opacity duration-500"></div>
+                    </div>
+
+                    <!-- Character 3 -->
+                    <div class="character-card group relative">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900 to-black p-1">
+                            <div class="relative bg-dark rounded-2xl p-6">
+                                <div class="w-40 h-40 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-600 to-cyan-600 animate-breathing character-hover-glow relative" style="animation-delay: 2s;">
+                                    <div class="absolute inset-4 rounded-full bg-gradient-to-br from-blue-400 to-cyan-500 animate-float" style="animation-delay: 2.5s;"></div>
+                                    <div class="absolute inset-8 rounded-full bg-dark flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-white animate-pulse" style="animation-delay: 1s;"></div>
+                                    </div>
+                                    <!-- Hair animation -->
+                                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-32 h-12 bg-gradient-to-r from-blue-700 to-cyan-700 rounded-full animate-float" style="animation-delay: 3s;"></div>
+                                </div>
+                                <h3 class="text-2xl font-bold font-['Orbitron'] text-center mb-2">TECH SAGE</h3>
+                                <p class="text-gray-400 text-center mb-4">Ancient wisdom meets future technology.</p>
+                                <div class="flex justify-center space-x-2 mb-4">
+                                    <span class="px-3 py-1 bg-blue-500/30 rounded-full text-sm">Wisdom: 100%</span>
+                                    <span class="px-3 py-1 bg-cyan-500/30 rounded-full text-sm">Tech: 95%</span>
+                                </div>
+                                <button class="character-power-btn w-full py-3 rounded-lg bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold transition-all duration-300 hover:from-blue-700 hover:to-cyan-600 group">
+                                    <span class="flex items-center justify-center">
+                                        <i class="fas fa-cogs mr-2"></i>
+                                        ACTIVATE TECH
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-neon-blue to-cyan-400 rounded-2xl opacity-0 group-hover:opacity-30 blur transition-opacity duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Visualizer Section -->
+                <div class="mb-20">
+                    <div class="bg-gradient-to-r from-gray-900/50 to-black/50 rounded-2xl p-8 backdrop-blur-sm border border-gray-800">
+                        <h3 class="text-3xl font-bold font-['Orbitron'] mb-6 text-center">
+                            <i class="fas fa-music mr-3 text-neon-pink"></i>
+                            ANIME SOUNDTRACK VISUALIZER
+                        </h3>
+                        <div class="flex items-end justify-center h-40 space-x-1" id="visualizer">
+                            <!-- Bars will be generated by JavaScript -->
+                        </div>
+                        <div class="flex justify-center mt-8 space-x-4">
+                            <button class="magnetic-button px-6 py-3 rounded-full bg-cyber-purple text-white font-bold">
+                                <i class="fas fa-play mr-2"></i> PLAY
+                            </button>
+                            <button class="magnetic-button px-6 py-3 rounded-full bg-gray-800 text-white font-bold">
+                                <i class="fas fa-pause mr-2"></i> PAUSE
+                            </button>
+                            <button class="magnetic-button px-6 py-3 rounded-full bg-gray-800 text-white font-bold">
+                                <i class="fas fa-random mr-2"></i> SHUFFLE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800">
+                        <h4 class="text-2xl font-bold font-['Orbitron'] mb-4 text-neon-blue">
+                            <i class="fas fa-gamepad mr-3"></i> CONTROLS
+                        </h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-neon-blue/20 flex items-center justify-center mr-3">
+                                    <i class="fas fa-mouse-pointer text-neon-blue"></i>
+                                </div>
+                                <span>Hover characters for eye glow effect</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-neon-pink/20 flex items-center justify-center mr-3">
+                                    <i class="fas fa-hand-pointer text-neon-pink"></i>
+                                </div>
+                                <span>Click characters for power burst</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center mr-3">
+                                    <i class="fas fa-toggle-on text-purple-400"></i>
+                                </div>
+                                <span>Toggle Overdrive Mode for intense effects</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center mr-3">
+                                    <i class="fas fa-arrows-alt text-cyan-400"></i>
+                                </div>
+                                <span>Swipe/rotate for gyroscope effect (mobile)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800">
+                        <h4 class="text-2xl font-bold font-['Orbitron'] mb-4 text-neon-pink">
+                            <i class="fas fa-bolt mr-3"></i> FEATURES
+                        </h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-r from-neon-pink to-neon-blue animate-pulse mr-3"></div>
+                                <span>Living anime city background</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse mr-3"></div>
+                                <span>Dynamic particle system</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 animate-pulse mr-3"></div>
+                                <span>Interactive energy trails</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-r from-green-500 to-teal-500 animate-pulse mr-3"></div>
+                                <span>Day/night cycle transition</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative z-20 py-8 px-4 border-t border-gray-800/50">
+            <div class="container mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-pink to-neon-blue animate-spin"></div>
+                            <div>
+                                <h3 class="text-xl font-bold font-['Orbitron']">ANIMEVERSE</h3>
+                                <p class="text-gray-400 text-sm">Living Cyberpunk Universe</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-6">
+                        <a href="#" class="magnetic-button w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-white hover:text-neon-pink transition-colors duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="magnetic-button w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-white hover:text-neon-blue transition-colors duration-300">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="#" class="magnetic-button w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-white hover:text-neon-pink transition-colors duration-300">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="magnetic-button w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-white hover:text-neon-blue transition-colors duration-300">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-8 border-t border-gray-800/30 text-center text-gray-500 text-sm">
+                    <p>© 2024 Anime Universe. All rights reserved. | Experience the living anime world</p>
+                    <p class="mt-2">Built with Next.js & React Three Fiber | Performance Optimized</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize data
+        const worldElements = {
+            sakuraPetals: 50,
+            glowParticles: 30,
+            neonSigns: 8,
+            movingClouds: 5,
+            walkingCharacters: 12,
+            flyingCharacters: 6,
+            battleSilhouettes: 4
+        };
+
+        const visualizerBars = 64;
+        let isOverdriveMode = false;
+        let mouseX = 0;
+        let mouseY = 0;
+        let trails = [];
+        let gyroEnabled = false;
+        let beta = 0;
+        let gamma = 0;
+
+        // Initialize portal intro
+        document.addEventListener('DOMContentLoaded', function() {
+            const portalIntro = document.getElementById('portalIntro');
+            
+            // Hide portal after animation
+            setTimeout(() => {
+                portalIntro.style.display = 'none';
+                initializeWorld();
+                initializeVisualizer();
+                initializeCursor();
+                initializeGyroscope();
+                createEnergyTrail();
+            }, 2000);
+
+            // Initialize magnetic buttons
+            initializeMagneticButtons();
+            
+            // Initialize character interactions
+            initializeCharacterInteractions();
+            
+            // Initialize power mode toggle
+            initializePowerMode();
+            
+            // Initialize touch interactions for mobile
+            initializeTouchInteractions();
+        });
+
+        function initializeWorld() {
+            const world = document.getElementById('animeWorld');
+            
+            // Create sakura petals
+            for (let i = 0; i < worldElements.sakuraPetals; i++) {
+                createSakuraPetal(world);
+            }
+            
+            // Create glow particles
+            for (let i = 0; i < worldElements.glowParticles; i++) {
+                createGlowParticle(world);
+            }
+            
+            // Create neon signs
+            for (let i = 0; i < worldElements.neonSigns; i++) {
+                createNeonSign(world);
+            }
+            
+            // Create moving clouds
+            for (let i = 0; i < worldElements.movingClouds; i++) {
+                createMovingCloud(world);
+            }
+            
+            // Create walking characters
+            for (let i = 0; i < worldElements.walkingCharacters; i++) {
+                createWalkingCharacter(world);
+            }
+            
+            // Create flying characters
+            for (let i = 0; i < worldElements.flyingCharacters; i++) {
+                createFlyingCharacter(world);
+            }
+            
+            // Create battle silhouettes
+            for (let i = 0; i < worldElements.battleSilhouettes; i++) {
+                createBattleSilhouette(world);
+            }
+            
+            // Create speed lines
+            createSpeedLines(world);
+            
+            // Start day/night cycle
+            startDayNightCycle(world);
+        }
+
+        function createSakuraPetal(container) {
+            const petal = document.createElement('div');
+            petal.className = 'sakura-petal';
+            
+            const size = Math.random() * 10 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.top = `-20px`;
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            petal.style.animation = `particle-float ${Math.random() * 20 + 20}s linear infinite`;
+            petal.style.animationDelay = `${Math.random() * 5}s`;
+            
+            container.appendChild(petal);
+            
+            // Remove and recreate for continuous flow
+            setTimeout(() => {
+                petal.remove();
+                createSakuraPetal(container);
+            }, 30000);
+        }
+
+        function createGlowParticle(container) {
+            const particle = document.createElement('div');
+            particle.className = 'glow-particle';
+            
+            const size = Math.random() * 100 + 50;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.top = `${Math.random() * 100}vh`;
+            particle.style.opacity = Math.random() * 0.3 + 0.1;
+            
+            // Random color
+            const colors = [
+                'rgba(255, 0, 255, 0.8)',
+                'rgba(0, 243, 255, 0.8)',
+                'rgba(139, 92, 246, 0.8)'
+            ];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.background = `radial-gradient(circle, ${color} 0%, transparent 70%)`;
+            
+            // Floating animation
+            particle.animate([
+                { transform: `translate(0, 0)` },
+                { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)` },
+                { transform: `translate(0, 0)` }
+            ], {
+                duration: Math.random() * 10000 + 5000,
+                iterations: Infinity
+            });
+            
+            container.appendChild(particle);
+        }
+
+        function createNeonSign(container) {
+            const sign = document.createElement('div');
+            sign.className = 'neon-sign';
+            
+            const texts = ['AKIHABARA', 'NEON', 'CYBER', 'ANIME', '未来', '電脳', '東京', 'バーチャル'];
+            sign.textContent = texts[Math.floor(Math.random() * texts.length)];
+            
+            const colors = ['#ff00ff', '#00f3ff', '#ffff00', '#00ff00'];
+            sign.style.color = colors[Math.floor(Math.random() * colors.length)];
+            sign.style.fontSize = `${Math.random() * 20 + 24}px`;
+            sign.style.left = `${Math.random() * 80 + 10}vw`;
+            sign.style.top = `${Math.random() * 80 + 10}vh`;
+            sign.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            container.appendChild(sign);
+        }
+
+        function createMovingCloud(container) {
+            const cloud = document.createElement('div');
+            cloud.style.position = 'absolute';
+            cloud.style.width = `${Math.random() * 200 + 100}px`;
+            cloud.style.height = '60px';
+            cloud.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
+            cloud.style.borderRadius = '30px';
+            cloud.style.filter = 'blur(20px)';
+            cloud.style.left = '-200px';
+            cloud.style.top = `${Math.random() * 80 + 10}vh`;
+            
+            container.appendChild(cloud);
+            
+            // Animate cloud
+            cloud.animate([
+                { transform: 'translateX(0)' },
+                { transform: `translateX(calc(100vw + 400px))` }
+            ], {
+                duration: Math.random() * 40000 + 20000,
+                iterations: Infinity
+            });
+        }
+
+        function createWalkingCharacter(container) {
+            const character = document.createElement('div');
+            character.style.position = 'absolute';
+            character.style.width = '20px';
+            character.style.height = '40px';
+            character.style.background = 'linear-gradient(to bottom, #333, #000)';
+            character.style.borderRadius = '10px 10px 0 0';
+            character.style.bottom = '20%';
+            character.style.left = `${Math.random() * 100}vw`;
+            character.style.opacity = '0.3';
+            character.style.filter = 'blur(1px)';
+            
+            container.appendChild(character);
+            
+            // Walking animation
+            character.animate([
+                { transform: 'translateX(0) translateY(0)' },
+                { transform: 'translateX(0) translateY(-5px)' },
+                { transform: 'translateX(20px) translateY(0)' },
+                { transform: 'translateX(20px) translateY(-5px)' },
+                { transform: 'translateX(40px) translateY(0)' }
+            ], {
+                duration: 1000,
+                iterations: Infinity,
+                easing: 'steps(5, end)'
+            });
+            
+            // Move horizontally
+            character.animate([
+                { left: `${Math.random() * 100}vw` },
+                { left: `${Math.random() * 100}vw` }
+            ], {
+                duration: Math.random() * 30000 + 20000,
+                iterations: Infinity,
+                direction: 'alternate'
+            });
+        }
+
+        function createFlyingCharacter(container) {
+            const character = document.createElement('div');
+            character.style.position = 'absolute';
+            character.style.width = '30px';
+            character.style.height = '30px';
+            character.style.background = 'radial-gradient(circle, rgba(255,0,255,0.5), rgba(0,243,255,0.3))';
+            character.style.borderRadius = '50%';
+            character.style.top = `${Math.random() * 60 + 10}vh`;
+            character.style.left = `${Math.random() * 100}vw`;
+            character.style.opacity = '0.4';
+            character.style.filter = 'blur(2px)';
+            
+            container.appendChild(character);
+            
+            // Flying animation
+            const keyframes = [];
+            for (let i = 0; i < 10; i++) {
+                keyframes.push({
+                    transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`,
+                    offset: i / 10
+                });
+            }
+            keyframes.push({ transform: 'translate(0, 0)', offset: 1 });
+            
+            character.animate(keyframes, {
+                duration: Math.random() * 20000 + 10000,
+                iterations: Infinity
+            });
+        }
+
+        function createBattleSilhouette(container) {
+            const silhouette = document.createElement('div');
+            silhouette.className = 'battle-silhouette';
+            
+            const size = Math.random() * 80 + 40;
+            silhouette.style.width = `${size}px`;
+            silhouette.style.height = `${size}px`;
+            silhouette.style.left = `${Math.random() * 80 + 10}vw`;
+            silhouette.style.top = `${Math.random() * 80 + 10}vh`;
+            
+            container.appendChild(silhouette);
+            
+            // Battle movement animation
+            silhouette.animate([
+                { transform: 'translate(0, 0) scale(1)' },
+                { transform: 'translate(50px, -30px) scale(1.1)' },
+                { transform: 'translate(-30px, 40px) scale(0.9)' },
+                { transform: 'translate(20px, -20px) scale(1)' },
+                { transform: 'translate(0, 0) scale(1)' }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                iterations: Infinity
+            });
+        }
+
+        function createSpeedLines(container) {
+            for (let i = 0; i < 5; i++) {
+                const line = document.createElement('div');
+                line.className = 'speed-line';
+                line.style.width = `${Math.random() * 200 + 100}px`;
+                line.style.top = `${Math.random() * 100}vh`;
+                line.style.left = '0';
+                line.style.opacity = Math.random() * 0.3 + 0.1;
+                line.style.animation = 'speed-line 1s linear infinite';
+                line.style.animationDelay = `${Math.random()}s`;
+                
+                container.appendChild(line);
+            }
+        }
+
+        function startDayNightCycle(container) {
+            const cycleOverlay = document.createElement('div');
+            cycleOverlay.style.position = 'absolute';
+            cycleOverlay.style.top = '0';
+            cycleOverlay.style.left = '0';
+            cycleOverlay.style.width = '100%';
+            cycleOverlay.style.height = '100%';
+            cycleOverlay.style.background = 'rgba(0, 0, 50, 0)';
+            cycleOverlay.style.pointerEvents = 'none';
+            cycleOverlay.style.zIndex = '2';
+            
+            container.appendChild(cycleOverlay);
+            
+            // Day/night cycle animation
+            cycleOverlay.animate([
+                { backgroundColor: 'rgba(0, 0, 50, 0)' }, // Day
+                { backgroundColor: 'rgba(0, 0, 50, 0.1)' }, // Evening
+                { backgroundColor: 'rgba(0, 0, 50, 0.3)' }, // Night
+                { backgroundColor: 'rgba(0, 0, 50, 0.1)' }, // Morning
+                { backgroundColor: 'rgba(0, 0, 50, 0)' }  // Day again
+            ], {
+                duration: 60000, // 1 minute cycle
+                iterations: Infinity
+            });
+        }
+
+        function initializeVisualizer() {
+            const visualizer = document.getElementById('visualizer');
+            
+            for (let i = 0; i < visualizerBars; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'visualizer-bar';
+                bar.style.height = `${Math.random() * 100 + 20}px`;
+                bar.style.animationDelay = `${i * 0.05}s`;
+                visualizer.appendChild(bar);
+            }
+            
+            // Animate bars
+            setInterval(() => {
+                const bars = document.querySelectorAll('.visualizer-bar');
+                bars.forEach(bar => {
+                    const newHeight = Math.random() * 100 + 20;
+                    bar.style.height = `${newHeight}px`;
+                    bar.style.opacity = Math.random() * 0.5 + 0.5;
+                    
+                    // Change color based on height
+                    if (newHeight > 80) {
+                        bar.style.background = 'linear-gradient(to top, #ff00ff, #ff5500)';
+                    } else if (newHeight > 50) {
+                        bar.style.background = 'linear-gradient(to top, #00f3ff, #ff00ff)';
+                    } else {
+                        bar.style.background = 'linear-gradient(to top, #00f3ff, #3b82f6)';
+                    }
+                });
+            }, 100);
+        }
+
+        function initializeCursor() {
+            const cursor = document.getElementById('customCursor');
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                cursor.style.left = `${mouseX - 10}px`;
+                cursor.style.top = `${mouseY - 10}px`;
+                
+                // Create trail effect
+                if (isOverdriveMode) {
+                    createCursorTrail(mouseX, mouseY);
+                }
+                
+                // Update energy trail
+                updateEnergyTrail(mouseX, mouseY);
+                
+                // Gyroscope parallax effect
+                if (gyroEnabled) {
+                    applyGyroParallax();
+                }
+            });
+            
+            // Click effect
+            document.addEventListener('click', (e) => {
+                createRippleEffect(e.clientX, e.clientY);
+                
+                if (isOverdriveMode) {
+                    createPowerBurst(e.clientX, e.clientY);
+                }
+            });
+            
+            // Magnetic button effect
+            document.querySelectorAll('.magnetic-button').forEach(button => {
+                button.addEventListener('mousemove', (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const deltaX = (x - centerX) / centerX;
+                    const deltaY = (y - centerY) / centerY;
+                    
+                    button.style.setProperty('--tx', `${deltaX * 10}px`);
+                    button.style.setProperty('--ty', `${deltaY * 10}px`);
+                });
+                
+                button.addEventListener('mouseleave', () => {
+                    button.style.setProperty('--tx', '0px');
+                    button.style.setProperty('--ty', '0px');
+                });
+            });
+        }
+
+        function createCursorTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = `${x - 4}px`;
+            trail.style.top = `${y - 4}px`;
+            
+            document.body.appendChild(trail);
+            
+            // Animate trail
+            trail.animate([
+                { opacity: 0.8, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(3)' }
+            ], {
+                duration: 500,
+                easing: 'ease-out'
+            });
+            
+            // Remove after animation
+            setTimeout(() => {
+                trail.remove();
+            }, 500);
+            
+            trails.push(trail);
+            
+            // Limit number of trails
+            if (trails.length > 20) {
+                const oldTrail = trails.shift();
+                if (oldTrail && oldTrail.parentNode) {
+                    oldTrail.remove();
+                }
+            }
+        }
+
+        function createEnergyTrail() {
+            const trail = document.getElementById('energyTrail');
+            
+            document.addEventListener('mousemove', (e) => {
+                trail.style.left = `${e.clientX - 50}px`;
+                trail.style.top = `${e.clientY - 50}px`;
+                trail.style.opacity = '0.3';
+                
+                // Reset opacity
+                clearTimeout(trail.timeout);
+                trail.timeout = setTimeout(() => {
+                    trail.style.opacity = '0';
+                }, 100);
+            });
+        }
+
+        function updateEnergyTrail(x, y) {
+            const trail = document.getElementById('energyTrail');
+            trail.style.left = `${x - 50}px`;
+            trail.style.top = `${y - 50}px`;
+            
+            // Change color based on mode
+            if (isOverdriveMode) {
+                trail.style.background = 'radial-gradient(circle, rgba(255,0,0,0.6) 0%, transparent 70%)';
+            } else {
+                trail.style.background = 'radial-gradient(circle, rgba(255,0,255,0.4) 0%, transparent 70%)';
+            }
+        }
+
+        function createRippleEffect(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            document.body.appendChild(ripple);
+            
+            // Remove after animation
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        function createPowerBurst(x, y) {
+            const burst = document.createElement('div');
+            burst.style.position = 'fixed';
+            burst.style.left = `${x - 100}px`;
+            burst.style.top = `${y - 100}px`;
+            burst.style.width = '200px';
+            burst.style.height = '200px';
+            burst.style.background = 'radial-gradient(circle, rgba(255,0,255,0.8) 0%, rgba(0,243,255,0.6) 50%, transparent 70%)';
+            burst.style.borderRadius = '50%';
+            burst.style.zIndex = '9996';
+            burst.style.pointerEvents = 'none';
+            burst.style.filter = 'blur(20px)';
+            
+            document.body.appendChild(burst);
+            
+            // Animate burst
+            burst.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: 'scale(2)', opacity: 0 }
+            ], {
+                duration: 800,
+                easing: 'ease-out'
+            });
+            
+            // Remove after animation
+            setTimeout(() => {
+                burst.remove();
+            }, 800);
+            
+            // Screen shake in overdrive mode
+            if (isOverdriveMode) {
+                document.body.classList.add('animate-shake');
+                setTimeout(() => {
+                    document.body.classList.remove('animate-shake');
+                }, 500);
+            }
+        }
+
+        function initializeMagneticButtons() {
+            const buttons = document.querySelectorAll('.magnetic-button');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    createRippleEffect(e.clientX, e.clientY);
+                });
+            });
+        }
+
+        function initializeCharacterInteractions() {
+            const characterCards = document.querySelectorAll('.character-card');
+            const powerButtons = document.querySelectorAll('.character-power-btn');
+            
+            characterCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const eyeGlow = this.querySelector('.animate-pulse');
+                    if (eyeGlow) {
+                        eyeGlow.style.animation = 'pulse-glow 0.5s infinite';
+                        eyeGlow.style.filter = 'brightness(1.5)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const eyeGlow = this.querySelector('.animate-pulse');
+                    if (eyeGlow) {
+                        eyeGlow.style.animation = 'pulse-glow 3s ease-in-out infinite';
+                        eyeGlow.style.filter = 'brightness(1)';
+                    }
+                });
+            });
+            
+            powerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.character-card');
+                    const characterGlow = card.querySelector('.character-hover-glow');
+                    
+                    // Power burst effect
+                    characterGlow.style.animation = 'none';
+                    characterGlow.offsetHeight; // Trigger reflow
+                    characterGlow.style.animation = 'pulse-glow 0.5s ease-in-out';
+                    
+                    // Create cinematic zoom effect
+                    card.style.transform = 'scale(1.1)';
+                    card.style.transition = 'transform 0.3s ease-out';
+                    
+                    setTimeout(() => {
+                        card.style.transform = 'scale(1)';
+                    }, 300);
+                    
+                    // Create power burst at button position
+                    const rect = this.getBoundingClientRect();
+                    const x = rect.left + rect.width / 2;
+                    const y = rect.top + rect.height / 2;
+                    createPowerBurst(x, y);
+                    
+                    // Change button text temporarily
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="flex items-center justify-center"><i class="fas fa-bolt mr-2"></i>POWER ACTIVATED!</span>';
+                    this.style.background = 'linear-gradient(to right, #00ff00, #00cc00)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = '';
+                    }, 1000);
+                });
+            });
+        }
+
+        function initializePowerMode() {
+            const toggleButton = document.getElementById('powerModeToggle');
+            const buttonText = toggleButton.querySelector('span');
+            
+            toggleButton.addEventListener('click', function() {
+                isOverdriveMode = !isOverdriveMode;
+                
+                if (isOverdriveMode) {
+                    // Activate Overdrive Mode
+                    buttonText.textContent = 'OVERDRIVE MODE';
+                    document.body.classList.add('overdrive-active');
+                    
+                    // Increase particle density
+                    increaseParticleDensity();
+                    
+                    // Add lightning effects
+                    createLightningEffects();
+                    
+                    // Change background intensity
+                    document.querySelector('.anime-world').style.filter = 'brightness(1.2) contrast(1.3)';
+                    
+                    // Update button appearance
+                    this.style.background = 'linear-gradient(to right, #ff0000, #ff5500)';
+                    this.style.boxShadow = '0 0 30px rgba(255, 0, 0, 0.5)';
+                    
+                    // Screen shake on activation
+                    document.body.classList.add('animate-shake');
+                    setTimeout(() => {
+                        document.body.classList.remove('animate-shake');
+                    }, 500);
+                    
+                } else {
+                    // Deactivate Overdrive Mode
+                    buttonText.textContent = 'NORMAL MODE';
+                    document.body.classList.remove('overdrive-active');
+                    
+                    // Restore normal particle density
+                    restoreParticleDensity();
+                    
+                    // Remove lightning effects
+                    removeLightningEffects();
+                    
+                    // Restore background
+                    document.querySelector('.anime-world').style.filter = '';
+                    
+                    // Restore button appearance
+                    this.style.background = 'linear-gradient(to right, #6d28d9, #ec4899)';
+                    this.style.boxShadow = '';
+                }
+                
+                // Button click effect
+                createRippleEffect(
+                    this.getBoundingClientRect().left + this.offsetWidth / 2,
+                    this.getBoundingClientRect().top + this.offsetHeight / 2
+                );
+            });
+        }
+
+        function increaseParticleDensity() {
+            const world = document.getElementById('anime-world');
+            
+            // Add more particles
+            for (let i = 0; i < 20; i++) {
+                createGlowParticle(world);
+                if (i % 3 === 0) {
+                    createSakuraPetal(world);
+                }
+            }
+            
+            // Increase animation speed
+            document.querySelectorAll('.sakura-petal, .glow-particle').forEach(el => {
+                const currentAnimation = el.style.animation;
+                if (currentAnimation) {
+                    const newDuration = parseFloat(currentAnimation.match(/\d+/)[0]) * 0.5;
+                    el.style.animationDuration = `${newDuration}s`;
+                }
+            });
+        }
+
+        function restoreParticleDensity() {
+            // Remove excess particles (simplified - in real app would track particles)
+            const particles = document.querySelectorAll('.glow-particle, .sakura-petal');
+            const excessCount = particles.length - (worldElements.glowParticles + worldElements.sakuraPetals);
+            
+            for (let i = 0; i < Math.min(excessCount, particles.length); i++) {
+                particles[i].remove();
+            }
+            
+            // Restore animation speed
+            document.querySelectorAll('.sakura-petal, .glow-particle').forEach(el => {
+                const currentAnimation = el.style.animation;
+                if (currentAnimation) {
+                    const newDuration = parseFloat(currentAnimation.match(/\d+/)[0]) * 2;
+                    el.style.animationDuration = `${newDuration}s`;
+                }
+            });
+        }
+
+        function createLightningEffects() {
+            const world = document.getElementById('animeWorld');
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const lightning = document.createElement('div');
+                    lightning.style.position = 'absolute';
+                    lightning.style.top = '0';
+                    lightning.style.left = `${Math.random() * 100}vw`;
+                    lightning.style.width = '2px';
+                    lightning.style.height = '100vh';
+                    lightning.style.background = 'linear-gradient(to bottom, transparent, #00f3ff, transparent)';
+                    lightning.style.opacity = '0.8';
+                    lightning.style.filter = 'blur(1px)';
+                    lightning.style.zIndex = '3';
+                    
+                    world.appendChild(lightning);
+                    
+                    // Flash animation
+                    lightning.animate([
+                        { opacity: 0 },
+                        { opacity: 0.8 },
+                        { opacity: 0 }
+                    ], {
+                        duration: 200,
+                        iterations: 1
+                    });
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        lightning.remove();
+                    }, 200);
+                }, i * 1000);
+            }
+        }
+
+        function removeLightningEffects() {
+            const lightnings = document.querySelectorAll('[style*="linear-gradient(to bottom, transparent, #00f3ff, transparent)"]');
+            lightnings.forEach(lightning => lightning.remove());
+        }
+
+        function initializeGyroscope() {
+            if (window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientation', handleOrientation);
+                gyroEnabled = true;
+            }
+        }
+
+        function handleOrientation(event) {
+            beta = event.beta; // -180 to 180
+            gamma = event.gamma; // -90 to 90
+            
+            applyGyroParallax();
+        }
+
+        function applyGyroParallax() {
+            const parallaxElements = document.querySelectorAll('.gyro-parallax, .character-card, .neon-sign');
+            
+            parallaxElements.forEach(el => {
+                const speed = 0.1;
+                const x = (gamma * speed).toFixed(2);
+                const y = (beta * speed).toFixed(2);
+                
+                el.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        function initializeTouchInteractions() {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+            
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+                
+                // Create touch ripple
+                createRippleEffect(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+            });
+            
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const deltaX = touchEndX - touchStartX;
+                const deltaY = touchEndY - touchStartY;
+                
+                // Minimum swipe distance
+                if (Math.abs(deltaX) > 50 || Math.abs(deltaY) > 50) {
+                    // Rotate view based on swipe direction
+                    const world = document.querySelector('.anime-world');
+                    const rotationX = deltaY * 0.1;
+                    const rotationY = deltaX * 0.1;
+                    
+                    world.style.transform = `perspective(1000px) rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+                    world.style.transition = 'transform 0.5s ease-out';
+                    
+                    // Reset after animation
+                    setTimeout(() => {
+                        world.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                    }, 500);
+                    
+                    // Create swipe speed lines
+                    createSwipeSpeedLines(deltaX, deltaY);
+                }
+            }
+            
+            function createSwipeSpeedLines(deltaX, deltaY) {
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                
+                for (let i = 0; i < 10; i++) {
+                    const line = document.createElement('div');
+                    line.className = 'speed-line';
+                    line.style.width = `${Math.random() * 100 + 50}px`;
+                    line.style.left = `${centerX}px`;
+                    line.style.top = `${centerY}px`;
+                    line.style.opacity = '0.5';
+                    line.style.transform = `rotate(${Math.atan2(deltaY, deltaX)}rad)`;
+                    line.style.animation = 'speed-line 0.5s linear forwards';
+                    
+                    document.getElementById('animeWorld').appendChild(line);
+                    
+                    setTimeout(() => {
+                        line.remove();
+                    }, 500);
+                }
+            }
+            
+            // Enable gyroscope on mobile
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                const gyroButton = document.createElement('button');
+                gyroButton.className = 'fixed bottom-4 right-4 z-50 px-4 py-2 rounded-full bg-gradient-to-r from-neon-blue to-cyan-500 text-white font-bold text-sm';
+                gyroButton.textContent = 'Enable Gyroscope';
+                gyroButton.addEventListener('click', requestGyroPermission);
+                document.body.appendChild(gyroButton);
+            }
+        }
+
+        function requestGyroPermission() {
+            DeviceOrientationEvent.requestPermission()
+                .then(permissionState => {
+                    if (permissionState === 'granted') {
+                        window.addEventListener('deviceorientation', handleOrientation);
+                        gyroEnabled = true;
+                        this.remove();
+                    }
+                })
+                .catch(console.error);
+        }
+
+        // Performance optimization
+        let animationFrameId;
+        function optimizeAnimations() {
+            // Throttle heavy animations
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            
+            animationFrameId = requestAnimationFrame(() => {
+                // Update only necessary elements
+                if (isOverdriveMode) {
+                    updateOverdriveEffects();
+                }
+            });
+        }
+
+        function updateOverdriveEffects() {
+            // Update particle positions
+            document.querySelectorAll('.glow-particle').forEach(particle => {
+                const currentTransform = particle.style.transform || 'translate(0, 0)';
+                const match = currentTransform.match(/translate\(([^,]+)px,\s*([^)]+)px\)/);
+                
+                if (match) {
+                    const x = parseFloat(match[1]) + (Math.random() - 0.5) * 2;
+                    const y = parseFloat(match[2]) + (Math.random() - 0.5) * 2;
+                    particle.style.transform = `translate(${x}px, ${y}px)`;
+                }
+            });
+        }
+
+        // Start optimization loop
+        setInterval(optimizeAnimations, 1000 / 30); // 30fps
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Recalculate positions for responsive elements
+            document.querySelectorAll('.neon-sign, .sakura-petal, .glow-particle').forEach(el => {
+                if (parseFloat(el.style.left) > window.innerWidth) {
+                    el.style.left = `${Math.random() * 80 + 10}vw`;
+                }
+                if (parseFloat(el.style.top) > window.innerHeight) {
+                    el.style.top = `${Math.random() * 80 + 10}vh`;
+                }
+            });
+        });
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            console.log('Anime Universe loaded successfully!');
+            console.log('Features:');
+            console.log('- Living anime world with dynamic particles');
+            console.log('- Interactive characters with hover/click effects');
+            console.log('- Overdrive mode with intense visual effects');
+            console.log('- Gyroscope support for mobile devices');
+            console.log('- Custom cursor with energy trails');
+            console.log('- Anime soundtrack visualizer');
+            console.log('- Day/night cycle transition');
+            console.log('- Performance optimized animations');
+        });
+    </script>
+</body>
+</html>
